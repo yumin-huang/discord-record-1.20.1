@@ -40,3 +40,15 @@ deathWebhookUrl = "YOUR_DISCORD_WEBHOOK_URL"
 
 # Webhook URL for in-game chat events
 chatWebhookUrl = "YOUR_DISCORD_WEBHOOK_URL"
+```
+
+---
+
+## 🤖 Development & Attribution
+
+This project was developed with **AI assistance**:
+- **Concept, Architecture & Requirements**: Yumin
+- **Code Generation & Refactoring**: AI (Gemini)
+- **Testing, Debugging & Deployment**: Yumin
+
+This repository serves as an AI-recreated version of the original mod, preserved for portfolio and demonstration purposes.
