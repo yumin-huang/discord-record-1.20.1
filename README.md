@@ -6,14 +6,10 @@
 
 A Minecraft Forge mod designed to track and send server events (player join/leave, chat messages, and player deaths) directly to Discord channels using Webhooks.
 
----
-
 ## 📖 Story & Background
 
 During the first semester of my senior year in high school, I hosted a Minecraft server for my friends. To easily monitor server activities—such as player logins, chat logs, and deaths—without keeping the game open all the time, I developed this mod with the assistance of AI.
 Recently, as I began organizing and building my GitHub portfolio, I decided to publish my past projects. Unfortunately, the original source code for this mod was lost. Driven by the desire to preserve this memory and showcase the concept, I recreated this mod from scratch using AI tools once again.
-
----
 
 ## ✨ Features
 
@@ -21,8 +17,6 @@ Recently, as I began organizing and building my GitHub portfolio, I decided to p
 - 💬 **Chat Logging**: Forwards in-game chat messages directly to a designated Discord channel.
 - ☠️ **Death Announcements**: Broadcasts detailed death messages along with player coordinates and dimensions.
 - ⚙️ **Customizable Config**: Generates a `.toml` configuration file allowing unique Discord Webhook URLs for each event.
-
----
 
 ## 🛠️ Configuration
 
@@ -41,8 +35,6 @@ deathWebhookUrl = "YOUR_DISCORD_WEBHOOK_URL"
 # Webhook URL for in-game chat events
 chatWebhookUrl = "YOUR_DISCORD_WEBHOOK_URL"
 ```
-
----
 
 ## 🤖 Development & Attribution
 
