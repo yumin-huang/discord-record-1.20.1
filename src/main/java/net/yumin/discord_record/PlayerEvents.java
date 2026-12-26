@@ -6,6 +6,8 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -13,6 +15,7 @@ import java.util.Locale;
 
 @Mod.EventBusSubscriber(modid = DiscordRecord.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerEvents {
+    private static boolean serverStopping;
 
     private static String formatPos(Player player) {
         return String.format(Locale.ROOT, "[%.2f, %.2f, %.2f]", player.getX(), player.getY(), player.getZ());
@@ -57,22 +60,39 @@ public class PlayerEvents {
     @SubscribeEvent
     public static void onPlayerLeave(PlayerEvent.PlayerLoggedOutEvent event) {
         Player player = event.getEntity();
-        if (!player.level().isClientSide()) {
-            String desc = String.format(
-                    "**Name**: %s\n**UUID**: %s\n**Pos**: %s(%s)",
-                    player.getScoreboardName(),
-                    player.getUUID(),
-                    formatPos(player),
-                    getDimensionName(player)
-            );
-
-            DiscordWebhook.sendEmbed(
-                    Config.leaveWebhookUrl,
-                    "玩家退出伺服器",
-                    desc,
-                    0xED4245
-            );
+        if (!player.level().isClientSide() && !serverStopping) {
+            sendLeave(player);
         }
+    }
+
+    // 伺服器關閉時，還在線上的玩家不一定會觸發 PlayerLoggedOutEvent，所以在這裡一起送出
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        serverStopping = true;
+        event.getServer().getPlayerList().getPlayers().forEach(PlayerEvents::sendLeave);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        serverStopping = false;
+        DiscordWebhook.flush();
+    }
+
+    private static void sendLeave(Player player) {
+        String desc = String.format(
+                "**Name**: %s\n**UUID**: %s\n**Pos**: %s(%s)",
+                player.getScoreboardName(),
+                player.getUUID(),
+                formatPos(player),
+                getDimensionName(player)
+        );
+
+        DiscordWebhook.sendEmbed(
+                Config.leaveWebhookUrl,
+                "玩家退出伺服器",
+                desc,
+                0xED4245
+        );
     }
 
     @SubscribeEvent
